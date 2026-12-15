@@ -1,69 +1,47 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import FadeIn from './FadeIn'
+import { skillCategories } from '../data/skills'
 import './Skills.css'
 
-const skillGroups = [
-  {
-    category: 'Frontend',
-    skills: [
-      { name: 'HTML5', icon: '🌐' },
-      { name: 'CSS3', icon: '🎨' },
-      { name: 'JavaScript', icon: '⚡' },
-      { name: 'React.js', icon: '⚛' },
-      { name: 'Vite', icon: '🚀' },
-      { name: 'Tailwind CSS', icon: '💨' },
-    ],
-  },
-  {
-    category: 'Backend',
-    skills: [
-      { name: 'Node.js', icon: '🟢' },
-      { name: 'Express.js', icon: '🛤' },
-      { name: 'REST APIs', icon: '🔗' },
-    ],
-  },
-  {
-    category: 'Database & Cloud',
-    skills: [
-      { name: 'MongoDB', icon: '🍃' },
-      { name: 'Mongoose', icon: '📦' },
-      { name: 'Cloudinary', icon: '☁' },
-    ],
-  },
-  {
-    category: 'Programming',
-    skills: [
-      { name: 'Java', icon: '☕' },
-      { name: 'C', icon: '🔧' },
-      { name: 'DSA', icon: '📐' },
-    ],
-  },
-  {
-    category: 'Tools',
-    skills: [
-      { name: 'Git', icon: '🌿' },
-      { name: 'GitHub', icon: '🐙' },
-      { name: 'VS Code', icon: '💻' },
-      { name: 'IntelliJ IDEA', icon: '🧠' },
-    ],
-  },
-]
-
-const SkillCard = ({ skill, delay }) => {
+const SkillCategoryCard = ({ group, delay }) => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const CategoryIcon = group.icon
 
   return (
     <motion.div
       ref={ref}
-      className="skill-card glass-card"
-      initial={{ opacity: 0, scale: 0.9, y: 16 }}
-      animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -4, borderColor: 'rgba(255,255,255,0.1)', boxShadow: '0 8px 30px rgba(0,0,0,0.3)' }}
+      className="skill-category-card glass-card"
+      initial={{ opacity: 0, y: 22 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -3, boxShadow: '0 16px 48px rgba(0, 0, 0, 0.35)' }}
     >
-      <span className="skill-icon" aria-hidden="true">{skill.icon}</span>
-      <span className="skill-name">{skill.name}</span>
+      <div className="skill-card-header">
+        <div className="skill-card-title-wrap">
+          <span className="skill-cat-icon" aria-hidden="true">
+            <CategoryIcon />
+          </span>
+          <h3 className="skill-category">{group.category}</h3>
+        </div>
+        <span className="skill-cat-count">
+          {String(group.skills.length).padStart(2, '0')}
+        </span>
+      </div>
+
+      <ul className="skill-list">
+        {group.skills.map((skill) => {
+          const SkillIcon = skill.icon
+          return (
+            <li key={skill.name} className="skill-item">
+              <span className="skill-icon" aria-hidden="true">
+                <SkillIcon />
+              </span>
+              <span className="skill-name">{skill.name}</span>
+            </li>
+          )
+        })}
+      </ul>
     </motion.div>
   )
 }
@@ -75,26 +53,19 @@ const Skills = () => {
         <FadeIn>
           <div className="section-header">
             <span className="section-label">03 / Skills</span>
-            <h2 className="section-title">My <span>Tech Stack</span></h2>
+            <h2 className="section-title">
+              My <span>Tech Stack</span>
+            </h2>
           </div>
         </FadeIn>
 
-        <div className="skill-groups">
-          {skillGroups.map((group, gi) => (
-            <div key={group.category} className="skill-group">
-              <FadeIn delay={gi * 0.05}>
-                <h3 className="skill-category">{group.category}</h3>
-              </FadeIn>
-              <div className="skill-grid">
-                {group.skills.map((skill, si) => (
-                  <SkillCard
-                    key={skill.name}
-                    skill={skill}
-                    delay={gi * 0.05 + si * 0.06}
-                  />
-                ))}
-              </div>
-            </div>
+        <div className="skill-categories-grid">
+          {skillCategories.map((group, index) => (
+            <SkillCategoryCard
+              key={group.id}
+              group={group}
+              delay={index * 0.06}
+            />
           ))}
         </div>
       </div>

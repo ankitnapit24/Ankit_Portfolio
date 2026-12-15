@@ -1,55 +1,28 @@
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
-import { FiExternalLink, FiGithub } from 'react-icons/fi'
-import { useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
+import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion'
+import { FiExternalLink, FiGithub, FiArrowUpRight, FiSlash } from 'react-icons/fi'
 import FadeIn from './FadeIn'
+import ProjectDetailsModal from './ProjectDetailsModal'
+import { PROJECT_FILTERS, projectsData } from '../data/projects'
 import './Projects.css'
 
-const projects = [
-  {
-    id: 'sehatsaarthi',
-    name: 'SehatSaarthi',
-    tagline: 'AI-Powered Healthcare Platform',
-    description:
-      'A collaborative hackathon project built with a team — SehatSaarthi is a smart healthcare web platform that leverages the Gemini API to provide AI-driven health guidance. Built during HackWave 3.0, the platform delivers intelligent symptom analysis, health information and real-time user support through a clean, accessible interface.',
-    tech: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'REST APIs', 'Gemini API'],
-    live: 'https://sehatsaarthi.vercel.app/',
-    github: 'https://github.com/ankitnapit24/SehatSaarthi',
-    type: 'Hackathon · Team Project',
-    accent: 'rgba(160,200,180,0.06)',
-    accentBorder: 'rgba(160,200,180,0.12)',
-    icon: '⚕',
-    num: '01',
-  },
-  {
-    id: 'rentonly',
-    name: 'RentOnly',
-    tagline: 'Full-Stack Rental Marketplace',
-    description:
-      'A production-grade rental marketplace platform enabling property discovery with location-based search, price range filtering, and multi-image property galleries via Cloudinary. Features include user enquiry management, admin approval workflows, secure REST APIs, and cloud image storage — built end-to-end with the MERN stack.',
-    tech: ['React.js', 'Vite', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Cloudinary'],
-    live: 'https://rent-only-final-v2.onrender.com/',
-    github: 'https://github.com/ankitnapit24/RentOnly',
-    type: 'Full-Stack · Solo Project',
-    accent: 'rgba(180,160,130,0.06)',
-    accentBorder: 'rgba(180,160,130,0.12)',
-    icon: '🏠',
-    num: '02',
-  },
-]
-
-const ProjectCard = ({ project }) => {
+const ProjectCard = ({ project, onOpenDetails }) => {
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
-  const springX = useSpring(mouseX, { stiffness: 100, damping: 25 })
-  const springY = useSpring(mouseY, { stiffness: 100, damping: 25 })
-  const rotateX = useTransform(springY, [-120, 120], [5, -5])
-  const rotateY = useTransform(springX, [-120, 120], [-5, 5])
+  const springX = useSpring(mouseX, { stiffness: 110, damping: 26 })
+  const springY = useSpring(mouseY, { stiffness: 110, damping: 26 })
+  const rotateX = useTransform(springY, [-140, 140], [3.5, -3.5])
+  const rotateY = useTransform(springX, [-140, 140], [-3.5, 3.5])
 
-  const handleMouseMove = useCallback((e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    mouseX.set(e.clientX - rect.left - rect.width / 2)
-    mouseY.set(e.clientY - rect.top - rect.height / 2)
-  }, [mouseX, mouseY])
+  const handleMouseMove = useCallback(
+    (e) => {
+      if (window.matchMedia('(pointer: coarse)').matches) return
+      const rect = e.currentTarget.getBoundingClientRect()
+      mouseX.set(e.clientX - rect.left - rect.width / 2)
+      mouseY.set(e.clientY - rect.top - rect.height / 2)
+    },
+    [mouseX, mouseY]
+  )
 
   const handleMouseLeave = useCallback(() => {
     mouseX.set(0)
@@ -57,93 +30,165 @@ const ProjectCard = ({ project }) => {
   }, [mouseX, mouseY])
 
   return (
-    <motion.div
+    <motion.article
+      layout
       className="project-card glass-card"
       style={{
         rotateX,
         rotateY,
         transformStyle: 'preserve-3d',
-        '--accent': project.accent,
-        '--accent-border': project.accentBorder,
+        '--card-accent': project.accent,
+        '--card-accent-border': project.accentBorder,
       }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      whileHover={{ scale: 1.01, boxShadow: '0 24px 80px rgba(0,0,0,0.4)' }}
-      transition={{ duration: 0.3 }}
+      whileHover={{ y: -4, boxShadow: '0 22px 64px rgba(0, 0, 0, 0.45)' }}
     >
       <div className="project-card-inner">
-        {/* Header */}
-        <div className="project-header">
-          <div className="project-num">{project.num}</div>
-          <div className="project-icon">{project.icon}</div>
-          <div className="project-type">{project.type}</div>
+        <div className="project-top">
+          <span className="project-num">{project.num}</span>
         </div>
 
-        {/* Name & tagline */}
         <div className="project-title-block">
           <h3 className="project-name">{project.name}</h3>
           <p className="project-tagline">{project.tagline}</p>
         </div>
 
-        {/* Description */}
-        <p className="project-description">{project.description}</p>
+        <p className="project-description">{project.shortDescription}</p>
 
-        {/* Tech */}
         <div className="project-tech">
-          {project.tech.map(t => (
-            <span key={t} className="tech-tag">{t}</span>
+          {project.tech.map((t) => (
+            <span key={t} className="tech-tag">
+              {t}
+            </span>
           ))}
         </div>
 
-        {/* Links */}
         <div className="project-links">
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link project-link--primary"
+          <button
+            type="button"
+            className="project-link project-link--details"
+            onClick={(e) => onOpenDetails(project, e.currentTarget)}
+            aria-haspopup="dialog"
           >
-            <FiExternalLink /> Live Demo
-          </a>
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link project-link--outline"
-          >
-            <FiGithub /> GitHub
-          </a>
+            More Details <FiArrowUpRight aria-hidden="true" />
+          </button>
+
+          <div className="project-external-links">
+            {project.live ? (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link project-link--primary"
+              >
+                <FiExternalLink aria-hidden="true" /> Live Demo
+              </a>
+            ) : (
+              <span className="project-link project-link--unavailable" aria-disabled="true">
+                <FiSlash aria-hidden="true" /> Demo Unavailable
+              </span>
+            )}
+
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-link project-link--outline"
+            >
+              <FiGithub aria-hidden="true" /> GitHub
+            </a>
+          </div>
         </div>
       </div>
-
-      {/* Abstract BG visual */}
-      <div className="project-abstract" aria-hidden="true">
-        <div className="abstract-grid" />
-        <div className="abstract-glow" />
-      </div>
-    </motion.div>
+    </motion.article>
   )
 }
 
 const Projects = () => {
+  const [activeFilter, setActiveFilter] = useState('All')
+  const [selectedProject, setSelectedProject] = useState(null)
+  const triggerRef = useRef(null)
+
+  const filteredProjects =
+    activeFilter === 'All'
+      ? projectsData
+      : projectsData.filter((project) => project.filters.includes(activeFilter))
+
+  const handleOpenDetails = useCallback((project, triggerEl) => {
+    triggerRef.current = triggerEl
+    setSelectedProject(project)
+  }, [])
+
+  const handleCloseDetails = useCallback(() => {
+    setSelectedProject(null)
+    requestAnimationFrame(() => {
+      triggerRef.current?.focus()
+    })
+  }, [])
+
   return (
     <section id="projects" className="projects-section">
       <div className="section-container">
         <FadeIn>
           <div className="section-header">
             <span className="section-label">02 / Projects</span>
-            <h2 className="section-title">Things I've <span>Built</span></h2>
+            <h2 className="section-title">
+              Things I&apos;ve <span>Built</span>
+            </h2>
           </div>
         </FadeIn>
 
-        <div className="projects-grid">
-          {projects.map((project, i) => (
-            <FadeIn key={project.id} delay={0.1 + i * 0.12}>
-              <ProjectCard project={project} />
-            </FadeIn>
-          ))}
-        </div>
+        <FadeIn delay={0.08}>
+          <div className="projects-toolbar">
+            <div className="projects-filters" role="group" aria-label="Filter projects by category">
+              {PROJECT_FILTERS.map((filter) => {
+                const isActive = activeFilter === filter
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    aria-pressed={isActive}
+                    className={`filter-btn ${isActive ? 'filter-btn--active' : ''}`}
+                    onClick={() => setActiveFilter(filter)}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="projects-filter-pill"
+                        className="filter-pill"
+                        transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      />
+                    )}
+                    <span className="filter-btn-label">{filter}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <span className="projects-count" aria-live="polite">
+              {String(filteredProjects.length).padStart(2, '0')} / {String(projectsData.length).padStart(2, '0')}
+            </span>
+          </div>
+        </FadeIn>
+
+        <motion.div layout className="projects-grid">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onOpenDetails={handleOpenDetails}
+              />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
+
+      <ProjectDetailsModal project={selectedProject} onClose={handleCloseDetails} />
     </section>
   )
 }

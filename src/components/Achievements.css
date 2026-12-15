@@ -2,6 +2,37 @@
   padding: 8rem 0;
 }
 
+.achievement-highlight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.ach-highlight-badge {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.ach-highlight-sep {
+  color: var(--text-muted);
+}
+
+.ach-highlight-note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
 .achievements-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -31,11 +62,12 @@
 
 .ach-stat {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
   font-weight: 800;
-  color: rgba(200, 200, 208, 0.4);
+  color: rgba(200, 200, 208, 0.45);
   letter-spacing: -0.03em;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .ach-body {
@@ -76,6 +108,14 @@
 @media (max-width: 600px) {
   .achievements-section {
     padding: 5rem 0;
+  }
+  .achievement-highlight {
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem;
+  }
+  .ach-highlight-sep {
+    display: none;
   }
   .achievements-grid {
     grid-template-columns: 1fr;
