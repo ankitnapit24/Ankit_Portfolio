@@ -8,24 +8,24 @@ const achievements = [
     id: 'hackwave',
     icon: '🏆',
     title: 'HackWave 3.0 — Top 10',
-    subtitle: 'Team Leader · 1,500+ Registered Teams',
-    desc: 'Achieved a Top 10 finish among 1,500+ registered teams while serving as Team Leader, building SehatSaarthi under hackathon conditions.',
+    subtitle: 'CDDGI, Indore',
+    desc: 'Achieved Top 10 among 1,500+ registered teams.',
     stat: 'Top 10',
   },
   {
     id: 'codeverse',
     icon: '🥈',
     title: 'CodeVerse 2.0 — 2nd Rank',
-    subtitle: 'Team Leader · 200 Participants / Entries',
-    desc: 'Secured 2nd Rank out of 200 participants/entries while leading the team through CodeVerse 2.0.',
+    subtitle: 'VIT Bhopal',
+    desc: 'Secured 2nd Rank among 200 participants/entries.',
     stat: '2nd',
   },
   {
     id: 'ai-manthan',
     icon: '🏅',
     title: 'AI Manthan 2.0 — Top 15',
-    subtitle: 'Team Leader · 550 Participants / Entries',
-    desc: 'Placed in the Top 15 among 550 participants/entries while serving as Team Leader at AI Manthan 2.0.',
+    subtitle: 'Acropolis Institute, Indore',
+    desc: 'Achieved Top 15 among 550 participants/entries.',
     stat: 'Top 15',
   },
   {
@@ -111,8 +111,8 @@ const Achievements = () => {
         <FadeIn delay={0.05}>
           <div className="achievement-highlight glass-card">
             <span className="ach-highlight-badge">3× National-Level Hackathon Finalist</span>
-            <span className="ach-highlight-sep" aria-hidden="true">·</span>
-            <span className="ach-highlight-note">Led the team in all three hackathons</span>
+            <span className="ach-highlight-sep" aria-hidden="true">|</span>
+            <span className="ach-highlight-note">Team Leader across all three hackathons</span>
           </div>
         </FadeIn>
 
