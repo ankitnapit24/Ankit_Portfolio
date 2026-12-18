@@ -7,6 +7,7 @@ import './Navbar.css'
 const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Achievements', href: '#achievements' },
@@ -36,7 +37,7 @@ const Navbar = () => {
         const el = document.getElementById(id)
         if (el) {
           const rect = el.getBoundingClientRect()
-          if (rect.top <= 120) current = id
+          if (rect.top <= 200) current = id
         }
       })
       setActive(current)
