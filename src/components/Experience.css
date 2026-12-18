@@ -160,12 +160,47 @@
   background: var(--accent-dim);
 }
 
-/* Tech stack */
+/* Footer: Tech stack + Offer Letter */
+.exp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
 .exp-tech {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  padding-top: 0.25rem;
+}
+
+.exp-offer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.exp-offer-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.exp-offer-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
@@ -188,6 +223,12 @@
     text-align: left;
     padding-top: 0;
     padding-left: calc(58px + 1.15rem);
+  }
+
+  .exp-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
   }
 }
 

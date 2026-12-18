@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowUpRight, FiExternalLink } from 'react-icons/fi'
 
 const ExperienceCard = ({ experience, delay = 0 }) => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.12 })
@@ -56,12 +56,25 @@ const ExperienceCard = ({ experience, delay = 0 }) => {
         ))}
       </ul>
 
-      <div className="exp-tech" aria-label="Technologies used">
-        {experience.technologies.map((tech) => (
-          <span key={tech} className="tech-tag">
-            {tech}
-          </span>
-        ))}
+      <div className="exp-footer">
+        <div className="exp-tech" aria-label="Technologies used">
+          {experience.technologies.map((tech) => (
+            <span key={tech} className="tech-tag">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {experience.offerLetterUrl && (
+          <a
+            href={experience.offerLetterUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="exp-offer-btn"
+          >
+            <FiExternalLink aria-hidden="true" /> View Offer Letter
+          </a>
+        )}
       </div>
     </motion.article>
   )

@@ -8,6 +8,7 @@ export const experiencesData = [
     logo: '/logos/tg_logo.webp',
     employmentType: 'Internship',
     duration: 'November 2026 – Present',
+    offerLetterUrl: '/documents/tg_1page_offer_letter.pdf',
     contributions: [
       'Developed backend functionalities for an automated travel quotation management system using FastAPI and PostgreSQL.',
       'Implemented automated pricing calculations to streamline quotation preparation.',
