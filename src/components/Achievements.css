@@ -2,6 +2,29 @@
   padding: 8rem 0;
 }
 
+.achievement-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 3.25rem;
+}
+
+.ach-category-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.ach-category-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 .achievement-highlight {
   display: flex;
   align-items: center;
@@ -10,7 +33,7 @@
   gap: 0.65rem;
   padding: 0.9rem 1.4rem;
   border-radius: 12px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.25rem;
   text-align: center;
 }
 
@@ -35,7 +58,7 @@
 
 .achievements-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem;
 }
 
@@ -45,6 +68,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  height: 100%;
   cursor: default;
   transition: border-color 0.25s, transform 0.25s;
 }
@@ -101,13 +125,16 @@
 
 @media (max-width: 1000px) {
   .achievements-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
   .achievements-section {
     padding: 5rem 0;
+  }
+  .achievement-categories {
+    gap: 2.5rem;
   }
   .achievement-highlight {
     flex-direction: column;
