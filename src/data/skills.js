@@ -4,6 +4,8 @@ import {
   FiServer,
   FiDatabase,
   FiCpu,
+  FiTool,
+  FiBookOpen,
 } from 'react-icons/fi'
 import { FaJava } from 'react-icons/fa'
 import {
@@ -21,12 +23,30 @@ import {
   SiMongodb,
   SiPostgresql,
   SiSqlalchemy,
+  SiGit,
+  SiGithub,
+  SiPostman,
+  SiVercel,
+  SiRender,
+  SiCloudinary,
   SiGooglegemini,
   SiOnnx,
 } from 'react-icons/si'
-import { TbApi, TbScan, TbEye, TbTestPipe, TbDatabaseCog, TbGitBranch } from 'react-icons/tb'
+import {
+  TbApi,
+  TbScan,
+  TbEye,
+  TbTestPipe,
+  TbDatabaseCog,
+  TbGitBranch,
+  TbDatabase,
+  TbBinaryTree,
+  TbCube,
+  TbPuzzle,
+} from 'react-icons/tb'
 
 export const skillCategories = [
+  // Row 1
   {
     id: 'programming-languages',
     category: 'Programming Languages',
@@ -61,6 +81,8 @@ export const skillCategories = [
       { name: 'REST APIs', icon: TbApi },
     ],
   },
+
+  // Row 2
   {
     id: 'databases',
     category: 'Databases',
@@ -77,6 +99,32 @@ export const skillCategories = [
     skills: [
       { name: 'SQLAlchemy', icon: SiSqlalchemy },
       { name: 'Alembic', icon: TbGitBranch },
+    ],
+  },
+  {
+    id: 'developer-tools-deployment',
+    category: 'Developer Tools & Deployment',
+    icon: FiTool,
+    skills: [
+      { name: 'Git', icon: SiGit },
+      { name: 'GitHub', icon: SiGithub },
+      { name: 'Postman', icon: SiPostman },
+      { name: 'Vercel', icon: SiVercel },
+      { name: 'Render', icon: SiRender },
+      { name: 'Cloudinary', icon: SiCloudinary },
+    ],
+  },
+
+  // Row 3
+  {
+    id: 'cs-fundamentals',
+    category: 'CS Fundamentals',
+    icon: FiBookOpen,
+    skills: [
+      { name: 'DBMS', fullName: 'Database Management Systems (DBMS)', icon: TbDatabase },
+      { name: 'DSA', fullName: 'Data Structures & Algorithms (DSA)', icon: TbBinaryTree },
+      { name: 'OOP', fullName: 'Object-Oriented Programming (OOP)', icon: TbCube },
+      { name: 'Problem Solving', fullName: 'Problem Solving', icon: TbPuzzle },
     ],
   },
   {

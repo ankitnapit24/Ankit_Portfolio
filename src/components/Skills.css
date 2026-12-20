@@ -5,6 +5,7 @@
 .skill-categories-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 1.25rem;
   align-items: stretch;
 }
@@ -137,6 +138,7 @@
 
   .skill-categories-grid {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
     gap: 1rem;
   }
 

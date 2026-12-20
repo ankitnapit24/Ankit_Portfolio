@@ -33,7 +33,12 @@ const SkillCategoryCard = ({ group, delay }) => {
         {group.skills.map((skill) => {
           const SkillIcon = skill.icon
           return (
-            <li key={skill.name} className="skill-item">
+            <li
+              key={skill.name}
+              className="skill-item"
+              title={skill.fullName}
+              aria-label={skill.fullName}
+            >
               <span className="skill-icon" aria-hidden="true">
                 <SkillIcon />
               </span>
